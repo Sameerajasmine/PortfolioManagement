@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = "https://8080-ccfddfdcaefcfdabbeedfdfbfbccdacadffcbeeb.premiumproject.examly.io/portfolio";
+const API_URL = process.env.REACT_APP_API_URL ? `${process.env.REACT_APP_API_URL}/portfolio` : "http://localhost:8080/portfolio";
 
 export const getPortfolio = async (username) => {
  try {
