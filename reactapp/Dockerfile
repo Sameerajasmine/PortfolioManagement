@@ -8,5 +8,5 @@ RUN npm run build
 FROM nginx:alpine
 COPY --from=build /app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE ${PORT:-80}
+CMD sed -i "s/listen 80/listen $PORT/g" /etc/nginx/nginx.conf && nginx -g "daemon off;"
